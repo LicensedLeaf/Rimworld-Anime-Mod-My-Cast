@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about RedRiot that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Kirishima</def>
+    <set>
+      <!-- Names -->
+      <firstName>Eijiro</firstName>
+      <nickName>Red Riot</nickName>
+      <lastName>Kirishima</lastName>
+      <civilianName>Kirishima</civilianName>
+      <label>Eijiro Kirishima, Red Riot</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>A living wall. Nothing gets past him.</tagline>
+      <description>Loyal, loud and sincere. He once froze when it mattered and decided it would never happen again, so now he stands in front of everyone.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(200, 38, 38)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(190, 40, 40)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Tough>0</Tough>
+        <Kind>0</Kind>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Mining</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Construction</skill><level>8</level><passion>Minor</passion></li>
+        <li><skill>Social</skill><level>8</level></li>
+        <li><skill>Intellectual</skill><level>2</level></li>
+        <li><skill>Cooking</skill><level>4</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>3</stars>
+      <recoveryDays>8</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Kirishima_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>kid who froze once</title>
+      <titleShort>timid kid</titleShort>
+      <description>[PAWN_nameDef] thought [PAWN_possessive] plain Quirk was worthless, until [PAWN_pronoun] watched an interview with an old chivalrous hero and dyed [PAWN_possessive] hair.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Kirishima_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>sturdy hero student</title>
+      <titleShort>hero</titleShort>
+      <description>[PAWN_nameDef] does not dodge. If [PAWN_pronoun] stays standing, the people behind [PAWN_objective] stay safe.</description>
+      <skillGains>
+        <Melee>5</Melee>
+        <Mining>4</Mining>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Kirishima</def>
+    <set>
+      <!-- Quirk -->
+      <label>hardening</label>
+      <description>Skin that turns as hard and jagged as rock.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Harden</def>
+    <set>
+      <!-- Power -->
+      <label>harden</label>
+      <description>Go fully rigid for 40 seconds, taking far less damage at the cost of some speed.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_RedCounter</def>
+    <set>
+      <!-- Power -->
+      <label>red counter</label>
+      <description>Take a step in and hit everyone in front with a stone fist.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Unbreakable</def>
+    <set>
+      <!-- Power -->
+      <label>red riot: unbreakable</label>
+      <description>The hardest he can go. Almost nothing hurts him for 20 seconds, but he can barely walk.</description>
+    </set>
+  </Operation>
+</Patch>

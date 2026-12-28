@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your drawing has the jacket already, so only the wings of the built-in jacket are shown.
+     The wing pictures are in Textures/Things/Pawn/Humanlike/MHA_Gear. MHA_Gear_Hawks_north is empty on purpose:
+     it hides the headphones from behind. -->
+<Patch>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Outer_Hawks"]/apparel/wornGraphicPath</xpath>
+    <value>
+      <wornGraphicPath></wornGraphicPath>
+    </value>
+  </Operation>
+
+  <!-- The wings flap: MHA_Gear_Wings and MHA_Gear_WingsSpread take turns. Delete the next two parts for still wings. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Outer_Hawks"]/apparel/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/MHA_Gear/MHA_Gear_Wings"]/workerClass</xpath>
+    <value>
+      <workerClass>MyCast.FlappingWings</workerClass>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Outer_Hawks"]/apparel/renderNodeProperties/li[texPath="Things/Pawn/Humanlike/MHA_Gear/MHA_Gear_Wings"]/nodeClass</xpath>
+    <value>
+      <nodeClass>MyCast.FlappingWingsNode</nodeClass>
+    </value>
+  </Operation>
+
+  <!-- Ingenium wears no helmet in your drawing, so his hair has to show. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Gear_Iida"]/apparel/renderSkipFlags</xpath>
+    <value>
+      <renderSkipFlags><li>None</li></renderSkipFlags>
+    </value>
+  </Operation>
+
+</Patch>

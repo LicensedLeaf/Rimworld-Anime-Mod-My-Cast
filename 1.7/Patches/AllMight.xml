@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about AllMight that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_AllMight</def>
+    <set>
+      <!-- Names -->
+      <firstName>Toshinori</firstName>
+      <nickName>All Might</nickName>
+      <lastName>Yagi</lastName>
+      <civilianName>Toshinori</civilianName>
+      <label>Toshinori Yagi, All Might</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>The Symbol of Peace. Overwhelming, but only for a short time.</tagline>
+      <description>The greatest hero alive, running on the last embers of One For All. Nobody hits harder. When his time runs out, he needs a long rest to get it back.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>49</age>
+      <bodyType>Hulk</bodyType>
+      <!-- The body in everyday clothes: Thin, Male, Hulk or Fat -->
+      <civilianBodyType>Thin</civilianBodyType>
+      <hairColor>(250, 215, 90)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(60, 120, 210)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <Nerves>2</Nerves>
+        <NaturalMood>1</NaturalMood>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>18</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>6</level></li>
+        <li><skill>Cooking</skill><level>5</level></li>
+        <li><skill>Construction</skill><level>7</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>5</stars>
+      <recoveryDays>12</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_AllMight_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>boy who wanted a pillar</title>
+      <titleShort>dreamer</titleShort>
+      <description>[PAWN_nameDef] grew up without a Quirk in a frightened country and decided it needed someone to lean on. Everyone laughed except one teacher.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_AllMight_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>Symbol of Peace</title>
+      <titleShort>Symbol of Peace</titleShort>
+      <description>[PAWN_nameDef] smiled through every disaster so that nobody else had to be afraid. An old wound limits [PAWN_possessive] hero work to a few hours a day.</description>
+      <skillGains>
+        <Melee>8</Melee>
+        <Social>4</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_AllMight</def>
+    <set>
+      <!-- Quirk -->
+      <label>one for all (embers)</label>
+      <description>What is left of One For All after it was passed on. Still enough to change the weather.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_IAmHere</def>
+    <set>
+      <!-- Power -->
+      <label>I am here!</label>
+      <description>One sentence that everyone believes. Allies within 15 tiles fight better, feel less pain and stop panicking for a minute.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_TexasSmash</def>
+    <set>
+      <!-- Power -->
+      <label>texas smash</label>
+      <description>A straight punch whose wind pressure flattens everything in a wide cone.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CarolinaSmash</def>
+    <set>
+      <!-- Power -->
+      <label>carolina smash</label>
+      <description>Leap across the field with crossed arms and land on the enemy.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_UnitedStatesSmash</def>
+    <set>
+      <!-- Power -->
+      <label>united states of smash</label>
+      <description>Everything that is left, in one blow. It leaves All Might badly strained.</description>
+    </set>
+  </Operation>
+</Patch>

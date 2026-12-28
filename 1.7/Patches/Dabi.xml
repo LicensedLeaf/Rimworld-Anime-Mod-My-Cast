@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Dabi that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Dabi</def>
+    <set>
+      <!-- Names -->
+      <firstName>Dabi</firstName>
+      <nickName>Dabi</nickName>
+      <lastName>Dabi</lastName>
+      <label>Dabi</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>24</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(28, 26, 32)</hairColor>
+      <skinColor>(206, 172, 160)</skinColor>
+      <eyeColors><li>(70, 190, 195)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Psychopath>0</Psychopath>
+        <Pyromaniac>0</Pyromaniac>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>12</level><passion>Minor</passion></li>
+        <li><skill>Shooting</skill><level>14</level><passion>Major</passion></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Dabi_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>child who burned</title>
+      <titleShort>burned child</titleShort>
+      <description>Someone with a grudge, a scarred body, and a name [PAWN_pronoun] will not say.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Dabi_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>blueflame villain</title>
+      <titleShort>villain</titleShort>
+      <description>[PAWN_nameDef] burns hotter than [PAWN_possessive] own body can stand and does not seem to mind.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Dabi</def>
+    <set>
+      <!-- Quirk -->
+      <label>cremation</label>
+      <description>Blue fire, hot enough to destroy its user.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_BlueFire</def>
+    <set>
+      <!-- Power -->
+      <label>blue fire</label>
+      <description>A wide wash of blue flame.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Cremate</def>
+    <set>
+      <!-- Power -->
+      <label>cremate</label>
+      <description>A pillar of blue flame around the target.</description>
+    </set>
+  </Operation>
+</Patch>

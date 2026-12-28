@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Endeavor that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Endeavor</def>
+    <set>
+      <!-- Names -->
+      <firstName>Enji</firstName>
+      <nickName>Endeavor</nickName>
+      <lastName>Todoroki</lastName>
+      <civilianName>Enji</civilianName>
+      <label>Enji Todoroki, Endeavor</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>The number one hero. Burns everything, himself included.</tagline>
+      <description>The most relentless hero there is. He has solved more cases than anyone, and is trying to answer for how he treated his own family.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>46</age>
+      <bodyType>Hulk</bodyType>
+      <!-- The body in everyday clothes: Thin, Male, Hulk or Fat -->
+      <civilianBodyType>Hulk</civilianBodyType>
+      <hairColor>(196, 44, 30)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(70, 190, 195)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Industriousness>2</Industriousness>
+        <Abrasive>0</Abrasive>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>16</level><passion>Major</passion></li>
+        <li><skill>Shooting</skill><level>13</level><passion>Minor</passion></li>
+        <li><skill>Intellectual</skill><level>9</level></li>
+        <li><skill>Social</skill><level>3</level></li>
+        <li><skill>Crafting</skill><level>6</level></li>
+        <li><skill>Mining</skill><level>6</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>5</stars>
+      <recoveryDays>12</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Endeavor_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>boy who could not lose</title>
+      <titleShort>striver</titleShort>
+      <description>[PAWN_nameDef] watched [PAWN_possessive] father fail to save someone, and decided that strength was the only thing worth having.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Endeavor_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>number one hero</title>
+      <titleShort>flame hero</titleShort>
+      <description>[PAWN_nameDef] reached the top and found that nobody at home was glad of it. [PAWN_pronoun] is not asking to be forgiven.</description>
+      <skillGains>
+        <Melee>6</Melee>
+        <Shooting>4</Shooting>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Endeavor</def>
+    <set>
+      <!-- Quirk -->
+      <label>hellflame</label>
+      <description>The strongest flames there are. The body that makes them slowly cooks.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_JetBurn</def>
+    <set>
+      <!-- Power -->
+      <label>jet burn</label>
+      <description>A roaring cone of fire.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_HellSpider</def>
+    <set>
+      <!-- Power -->
+      <label>hell spider</label>
+      <description>Blades of flame as thin as wire, cutting through armor at long range.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_ProminenceBurn</def>
+    <set>
+      <!-- Power -->
+      <label>prominence burn</label>
+      <description>Every flame in the body, released at once. It leaves Endeavor scorched and weak.</description>
+    </set>
+  </Operation>
+</Patch>

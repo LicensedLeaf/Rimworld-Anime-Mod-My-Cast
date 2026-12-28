@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New furniture from your drawings. It is built from the "hero academy" tab. Names, texts, costs and beauty can be changed here. -->
+<Defs>
+
+  <ThingDef ParentName="BasicBedBase">
+    <defName>MyCast_DoubleBed</defName>
+    <label>hero double bed</label>
+    <description>A wide wooden bed with a star-spangled cover and room for two.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/DoubleBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>220</MaxHitPoints>
+      <WorkToBuild>2200</WorkToBuild>
+      <Mass>50</Mass>
+      <Beauty>14</Beauty>
+      <Flammability>1</Flammability>
+      <BedRestEffectiveness>1.05</BedRestEffectiveness>
+      <Comfort>0.85</Comfort>
+    </statBases>
+    <costList>
+      <WoodLog>85</WoodLog>
+      <Cloth>60</Cloth>
+    </costList>
+    <stuffCategories IsNull="True" />
+    <costStuffCount>0</costStuffCount>
+    <uiOrder>27</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="TableBase">
+    <defName>MyCast_Nightstand</defName>
+    <label>hero nightstand</label>
+    <description>A small bedside table with two drawers. It makes a bed more comfortable when it stands right beside the head of it.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/Nightstand</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <surfaceType>Item</surfaceType>
+    <statBases>
+      <MaxHitPoints>75</MaxHitPoints>
+      <WorkToBuild>1000</WorkToBuild>
+      <Mass>5</Mass>
+      <Beauty>6</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>30</WoodLog>
+    </costList>
+    <stuffCategories IsNull="True" />
+    <costStuffCount>0</costStuffCount>
+    <pathCost>30</pathCost>
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <placeWorkers><li>PlaceWorker_ShowFacilitiesConnections</li></placeWorkers>
+    <comps>
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <Comfort>0.05</Comfort>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <mustBePlacedAdjacentCardinalToBedHead>true</mustBePlacedAdjacentCardinalToBedHead>
+      </li>
+    </comps>
+    <uiOrder>28</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="TableGatherSpotBase">
+    <defName>MyCast_BigTable</defName>
+    <label>hero crest table (2x2)</label>
+    <description>A heavy wooden table with a golden crest in the middle. Everybody fits around it.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/BigTable</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>25</Mass>
+      <Beauty>18</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <costList>
+      <WoodLog>70</WoodLog>
+      <Gold>5</Gold>
+    </costList>
+    <stuffCategories IsNull="True" />
+    <costStuffCount>0</costStuffCount>
+    <uiOrder>29</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>MyCast_TableLamp</defName>
+    <label>hero night lamp</label>
+    <description>A small lamp with a warm shade.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/TableLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+      <Mass>3</Mass>
+      <Beauty>8</Beauty>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>15</Steel>
+      <Cloth>5</Cloth>
+    </costList>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>20</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>7</glowRadius>
+        <glowColor>(255,214,170,0)</glowColor>
+      </li>
+    </comps>
+    <uiOrder>30</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>MyCast_FloorLamp</defName>
+    <label>hero floor lamp</label>
+    <description>A tall brass lamp with a red shade and a star on it.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/FloorLamp</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+      <shaderType>Transparent</shaderType>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>14</pathCost>
+    <fillPercent>0.2</fillPercent>
+    <rotatable>false</rotatable>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>800</WorkToBuild>
+      <Mass>6</Mass>
+      <Beauty>14</Beauty>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <costList>
+      <Steel>30</Steel>
+      <Cloth>10</Cloth>
+    </costList>
+    <tickerType>Never</tickerType>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>30</basePowerConsumption>
+      </li>
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Glower">
+        <glowRadius>11</glowRadius>
+        <glowColor>(255,214,170,0)</glowColor>
+      </li>
+    </comps>
+    <uiOrder>31</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>MyCast_PatternRug</defName>
+    <label>hero patterned rug</label>
+    <description>A woven rug with fringes. People can walk over it.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/PatternRug</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3.4,3.4)</drawSize>
+    </graphicData>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <rotatable>false</rotatable>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>1800</WorkToBuild>
+      <Mass>8</Mass>
+      <Beauty>32</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>90</Cloth>
+    </costList>
+    <uiOrder>32</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>MyCast_Curtains</defName>
+    <label>hero curtains</label>
+    <description>Red and blue curtains with golden cords. They hang on any wall.</description>
+    <graphicData>
+      <texPath>MyCast/Furniture/Curtains</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <drawOffsetNorth>(0,0,0.85)</drawOffsetNorth>
+      <drawOffsetSouth>(0,0,-0.6)</drawOffsetSouth>
+      <drawOffsetWest>(-0.6,0,0)</drawOffsetWest>
+      <drawOffsetEast>(0.6,0,0)</drawOffsetEast>
+      <damageData><enabled>false</enabled></damageData>
+    </graphicData>
+    <uiIconPath>MyCast/Furniture/Curtains_north</uiIconPath>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories><li>BuildingsFurniture</li></thingCategories>
+    <overrideMinifiedRot>North</overrideMinifiedRot>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <terrainAffordanceNeeded IsNull="True" />
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
+    <placeWorkers><li>Placeworker_AttachedToWall</li></placeWorkers>
+    <statBases>
+      <MaxHitPoints>40</MaxHitPoints>
+      <WorkToBuild>900</WorkToBuild>
+      <Mass>2</Mass>
+      <Beauty>16</Beauty>
+      <Flammability>1</Flammability>
+    </statBases>
+    <costList>
+      <Cloth>40</Cloth>
+    </costList>
+    <uiOrder>33</uiOrder>
+    <designationCategory>MHA_Props</designationCategory>
+  </ThingDef>
+
+</Defs>

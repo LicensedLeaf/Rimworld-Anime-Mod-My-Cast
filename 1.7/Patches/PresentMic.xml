@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about PresentMic that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_PresentMic</def>
+    <set>
+      <!-- Names -->
+      <firstName>Hizashi</firstName>
+      <nickName>Present Mic</nickName>
+      <lastName>Yamada</lastName>
+      <civilianName>Yamada</civilianName>
+      <label>Hizashi Yamada, Present Mic</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Can you hear me? Everyone within a mile can.</tagline>
+      <description>Pro hero, English teacher and radio host. He is loud on purpose, because someone has to be when his oldest friend refuses to talk.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>31</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(242, 214, 96)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(110, 180, 100)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <NaturalMood>2</NaturalMood>
+        <AnnoyingVoice>0</AnnoyingVoice>
+      </traits>
+      <skills>
+        <li><skill>Social</skill><level>15</level><passion>Major</passion></li>
+        <li><skill>Artistic</skill><level>9</level><passion>Minor</passion></li>
+        <li><skill>Intellectual</skill><level>8</level></li>
+        <li><skill>Melee</skill><level>7</level></li>
+        <li><skill>Shooting</skill><level>8</level></li>
+        <li><skill>Crafting</skill><level>5</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_PresentMic_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>the loud one</title>
+      <titleShort>loud kid</titleShort>
+      <description>[PAWN_nameDef] deafened the whole delivery room at birth and has not been quiet since.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_PresentMic_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>voice hero and radio host</title>
+      <titleShort>voice hero</titleShort>
+      <description>Friday nights belong to [PAWN_nameDef]'s radio show. The rest of the week belongs to [PAWN_possessive] students, and to keeping an exhausted colleague company.</description>
+      <skillGains>
+        <Social>6</Social>
+        <Artistic>3</Artistic>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_PresentMic</def>
+    <set>
+      <!-- Quirk -->
+      <label>voice</label>
+      <description>A voice with no upper limit on volume.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_LoudVoice</def>
+    <set>
+      <!-- Power -->
+      <label>loud voice</label>
+      <description>A shout that staggers and deafens everyone in a wide cone. Ignores armor.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_HypeShow</def>
+    <set>
+      <!-- Power -->
+      <label>put your hands up!</label>
+      <description>Get the crowd going. Allies within 15 tiles fight better for a minute.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_WallOfSound</def>
+    <set>
+      <!-- Power -->
+      <label>wall of sound</label>
+      <description>Maximum volume, in every direction, at enemies only somehow.</description>
+    </set>
+  </Operation>
+</Patch>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Shigaraki that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Shigaraki</def>
+    <set>
+      <!-- Names -->
+      <firstName>Tomura</firstName>
+      <nickName>Shigaraki</nickName>
+      <lastName>Shigaraki</lastName>
+      <label>Tomura Shigaraki</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>21</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(168, 188, 204)</hairColor>
+      <skinColor>(222, 205, 196)</skinColor>
+      <eyeColors><li>(190, 40, 40)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Psychopath>0</Psychopath>
+        <Bloodlust>0</Bloodlust>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>16</level><passion>Major</passion></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Shigaraki_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>the boy nobody helped</title>
+      <titleShort>lost boy</titleShort>
+      <description>Everything [PAWN_nameDef] touched fell apart, including [PAWN_possessive] home. [PAWN_pronoun] walked the streets for days, and not one passer-by stopped.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Shigaraki_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>leader of the League of Villains</title>
+      <titleShort>villain</titleShort>
+      <description>Raised to hate by someone who found that useful, [PAWN_nameDef] treats the world as a game [PAWN_pronoun] means to end.</description>
+      <skillGains>
+        <Melee>8</Melee>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Decay</def>
+    <set>
+      <!-- Quirk -->
+      <label>decay</label>
+      <description>A Quirk that crumbles whatever its bearer touches with all five fingers.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_DecayWave</def>
+    <set>
+      <!-- Power -->
+      <label>decay wave</label>
+      <description>Decay races along the ground in a cone, eating through people and walls alike.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_DecayCollapse</def>
+    <set>
+      <!-- Power -->
+      <label>total collapse</label>
+      <description>Both hands on the ground. Everything hostile around the user starts to crumble.</description>
+    </set>
+  </Operation>
+</Patch>

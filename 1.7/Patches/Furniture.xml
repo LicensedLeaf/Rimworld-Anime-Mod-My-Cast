@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your drawings on furniture that already exists. Delete one Operation to get the old look of that piece back. -->
+<Patch>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Table_UA"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Table</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3,3)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_CostumeCase"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Wardrobe</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2.4,2.4)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_CostumeCase"]/rotatable</xpath>
+    <value>
+      <rotatable>true</rotatable>
+      <defaultPlacingRot>South</defaultPlacingRot>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Trophy_UA"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Trophy</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(2,2)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Trophy_UA"]/rotatable</xpath>
+    <value>
+      <rotatable>true</rotatable>
+      <defaultPlacingRot>South</defaultPlacingRot>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Statue_AllMight"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Statue</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(5,5)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Statue_AllMight"]/rotatable</xpath>
+    <value>
+      <rotatable>true</rotatable>
+      <defaultPlacingRot>South</defaultPlacingRot>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Dummy_Villain"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Dummy</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <drawSize>(2,2)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Rug_UA"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/RoundRug</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <drawSize>(3.4,3.4)</drawSize>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Rug_UA"]/size</xpath>
+    <value>
+      <size>(3,2)</size>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_WallBanner_UA"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Banner</texPath>
+        <graphicClass>Graphic_Single</graphicClass>
+        <drawSize>(2,2)</drawSize>
+        <drawOffset>(0,0,0.4)</drawOffset>
+      </graphicData>
+    </value>
+  </Operation>
+
+  <!-- The school desk and the blackboard of the game itself, so that children can learn at them. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SchoolDesk"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/SchoolDesk</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(4,4)</drawSize>
+        <shaderType>CutoutComplex</shaderType>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="Blackboard"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Blackboard</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3,3)</drawSize>
+        <shaderType>CutoutComplex</shaderType>
+      </graphicData>
+    </value>
+  </Operation>
+
+  <!-- Every bed that likes an end table likes the hero nightstand too. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[li="EndTable"]</xpath>
+    <value>
+      <li>MyCast_Nightstand</li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How the drawings of AllMight are placed. GUIDE.md explains it. The pictures go through "Import pictures.bat". -->
+<Defs>
+  <AnimeBossSummon.OwnLookDef>
+    <defName>Look_AllMight</defName>
+    <character>MHA_Hero_AllMight</character>
+    <folder>MyCast/AllMight</folder>
+
+    <!-- 1 is the size as drawn. Up and right move it, in tiles. Negative numbers go down and left. -->
+    <top><size>1</size><up>0</up><right>0</right></top>
+    <bottom><size>1</size><up>0</up><right>0</right></bottom>
+    <cape><size>1</size><up>0</up><right>0</right></cape>
+    <mask><size>1</size><up>0</up><right>0</right></mask>
+    <casualTop><size>1</size><up>0</up><right>0</right></casualTop>
+    <casualBottom><size>1</size><up>0</up><right>0</right></casualBottom>
+
+    <!-- true: the bottom, with its belt, lies over the top. false: the top hangs over the bottom. -->
+    <bottomOverTop>true</bottomOverTop>
+    <!-- What stays of the built-in costume when there is a top of your own. -->
+    <keepBuiltInCape>false</keepBuiltInCape>
+    <keepBuiltInMask>false</keepBuiltInMask>
+    <!-- true: hair in the colors you drew. false: draw it white and gray, and hairColor tints it. -->
+    <hairKeepsItsColors>true</hairKeepsItsColors>
+    <!-- Hides the body under your top and bottom, so no body mod can stick out. Delete the line below to show it again. -->
+    <!-- OwnBuild gives the character the bodyType (hero) and civilianBodyType (everyday) of its file in Patches. -->
+    <!-- Bigger shows the costume bigger than drawn. 1 is the size as drawn. -->
+    <modExtensions>
+      <li Class="MyCast.HideBody" />
+      <li Class="MyCast.OwnBuild" />
+      <li Class="MyCast.Bigger"><width>1.27</width><height>1.09</height></li>
+    </modExtensions>
+  </AnimeBossSummon.OwnLookDef>
+</Defs>

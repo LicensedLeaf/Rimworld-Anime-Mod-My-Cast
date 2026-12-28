@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Midnight that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Midnight</def>
+    <set>
+      <!-- Names -->
+      <firstName>Nemuri</firstName>
+      <nickName>Midnight</nickName>
+      <lastName>Kayama</lastName>
+      <civilianName>Kayama</civilianName>
+      <label>Nemuri Kayama, Midnight</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Puts whole crowds to sleep before they reach the wall.</tagline>
+      <description>A pro hero and art history teacher with a flair for drama. Her sleeping aroma ends fights quietly, and her students know she would do anything for them.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>31</age>
+      <bodyType>Female</bodyType>
+      <hairColor>(44, 38, 66)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(95, 150, 210)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Nerves>2</Nerves>
+        <NightOwl>0</NightOwl>
+        <NaturalMood>1</NaturalMood>
+      </traits>
+      <skills>
+        <li><skill>Social</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Artistic</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Melee</skill><level>11</level><passion>Minor</passion></li>
+        <li><skill>Intellectual</skill><level>9</level></li>
+        <li><skill>Medicine</skill><level>6</level></li>
+        <li><skill>Cooking</skill><level>5</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Midnight_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>class troublemaker</title>
+      <titleShort>troublemaker</titleShort>
+      <description>[PAWN_nameDef] dragged two gloomy friends into every scheme [PAWN_pronoun] had, and made sure neither was ever alone at lunch.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Midnight_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>teacher and pro hero</title>
+      <titleShort>pro hero</titleShort>
+      <description>An R-rated stage name, a firm classroom, and a habit of cheering loudest for whoever is trying hardest.</description>
+      <skillGains>
+        <Social>5</Social>
+        <Artistic>5</Artistic>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Midnight</def>
+    <set>
+      <!-- Quirk -->
+      <label>somnambulist</label>
+      <description>Skin that gives off a scent which puts people to sleep.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_SleepAroma</def>
+    <set>
+      <!-- Power -->
+      <label>sleeping aroma</label>
+      <description>A drift of scent that drops enemies in a cone for 6 seconds and leaves them drowsy.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_WhipPull</def>
+    <set>
+      <!-- Power -->
+      <label>whip snare</label>
+      <description>Catch one target with the whip and drag it in.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_MidnightHour</def>
+    <set>
+      <!-- Power -->
+      <label>midnight hour</label>
+      <description>Fill the whole area with sleeping aroma.</description>
+    </set>
+  </Operation>
+</Patch>

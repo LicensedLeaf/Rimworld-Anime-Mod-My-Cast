@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Toga that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Toga</def>
+    <set>
+      <!-- Names -->
+      <firstName>Himiko</firstName>
+      <nickName>Toga</nickName>
+      <lastName>Toga</lastName>
+      <label>Himiko Toga</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Female</bodyType>
+      <hairColor>(228, 204, 130)</hairColor>
+      <skinColor>(242, 210, 186)</skinColor>
+      <eyeColors><li>(235, 195, 50)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Psychopath>0</Psychopath>
+        <Nimble>0</Nimble>
+        <NaturalMood>2</NaturalMood>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>15</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>8</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Toga_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>child told to act normal</title>
+      <titleShort>odd child</titleShort>
+      <description>Everyone asked [PAWN_nameDef] to stop smiling like that. For years, [PAWN_pronoun] did.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Toga_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>vanguard infiltrator</title>
+      <titleShort>villain</titleShort>
+      <description>[PAWN_nameDef] wants to live honestly, which would be easier to support if it involved fewer knives.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Toga</def>
+    <set>
+      <!-- Quirk -->
+      <label>transform</label>
+      <description>Drinking someone's blood lets the bearer take their shape.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_SurpriseStab</def>
+    <set>
+      <!-- Power -->
+      <label>surprise visit</label>
+      <description>Appear next to the target, knife first.</description>
+    </set>
+  </Operation>
+</Patch>

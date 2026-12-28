@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Deku that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Deku</def>
+    <set>
+      <!-- Names -->
+      <firstName>Izuku</firstName>
+      <nickName>Deku</nickName>
+      <lastName>Midoriya</lastName>
+      <civilianName>Midoriya</civilianName>
+      <label>Izuku "Deku" Midoriya</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Main hero. Fast melee striker with crowd-clearing smashes.</tagline>
+      <description>The student who inherited One For All. He runs toward danger before his head catches up, and takes notes about it afterwards.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(32, 78, 56)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(60, 150, 90)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <Industriousness>2</Industriousness>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>10</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>7</level><passion>Minor</passion></li>
+        <li><skill>Construction</skill><level>6</level></li>
+        <li><skill>Mining</skill><level>7</level></li>
+        <li><skill>Medicine</skill><level>5</level></li>
+        <li><skill>Cooking</skill><level>4</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Deku_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>quirkless fanboy</title>
+      <titleShort>fanboy</titleShort>
+      <description>[PAWN_nameDef] was born without a Quirk in a world where nearly everyone has one. [PAWN_pronoun] filled notebook after notebook with hero analysis anyway, and never stopped wanting to save people.</description>
+      <skillGains>
+        <Intellectual>4</Intellectual>
+        <Artistic>2</Artistic>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Deku_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>inheritor of One For All</title>
+      <titleShort>hero</titleShort>
+      <description>Chosen by the greatest hero alive, [PAWN_nameDef] trained until [PAWN_possessive] body could hold a borrowed power. It broke [PAWN_possessive] bones more than once. [PAWN_pronoun] kept going.</description>
+      <skillGains>
+        <Melee>6</Melee>
+        <Social>2</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_OneForAll</def>
+    <set>
+      <!-- Quirk -->
+      <label>one for all</label>
+      <description>A Quirk passed from hero to hero, storing the strength of everyone who carried it.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_FullCowling</def>
+    <set>
+      <!-- Power -->
+      <label>full cowling</label>
+      <description>Spread One For All through the whole body. For 60 seconds the user moves much faster, strikes faster, and shrugs off some damage.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_ShootStyle</def>
+    <set>
+      <!-- Power -->
+      <label>shoot style leap</label>
+      <description>Kick off the ground and land up to 18 tiles away. Enemies next to the landing are knocked back.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_DelawareSmash</def>
+    <set>
+      <!-- Power -->
+      <label>delaware smash</label>
+      <description>Flick a wall of air at the enemy. Hits every enemy in a 40 degree cone and throws them back. Never hits allies.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Blackwhip</def>
+    <set>
+      <!-- Power -->
+      <label>blackwhip</label>
+      <description>Lash out with dark tendrils, dragging one target next to the user and stunning it for 3 seconds.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_DetroitSmash</def>
+    <set>
+      <!-- Power -->
+      <label>detroit smash: 100%</label>
+      <description>Everything, all at once. Devastates every enemy near the target point, but strains the user's arms for hours.</description>
+    </set>
+  </Operation>
+</Patch>

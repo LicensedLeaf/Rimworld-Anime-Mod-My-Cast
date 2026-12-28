@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Dynamight that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Bakugo</def>
+    <set>
+      <!-- Names -->
+      <firstName>Katsuki</firstName>
+      <nickName>Dynamight</nickName>
+      <lastName>Bakugo</lastName>
+      <civilianName>Bakugo</civilianName>
+      <label>Katsuki Bakugo, Dynamight</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Explosive attacker. Loud, fast, and very good at it.</tagline>
+      <description>His sweat explodes and so does his temper. He refuses to be second at anything, which makes him a nightmare to live with and a gift in a fight.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(225, 208, 150)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(205, 45, 40)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Abrasive>0</Abrasive>
+        <Industriousness>2</Industriousness>
+        <Tough>0</Tough>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>14</level><passion>Major</passion></li>
+        <li><skill>Shooting</skill><level>10</level><passion>Minor</passion></li>
+        <li><skill>Cooking</skill><level>10</level><passion>Minor</passion></li>
+        <li><skill>Intellectual</skill><level>8</level></li>
+        <li><skill>Social</skill><level>1</level></li>
+        <li><skill>Mining</skill><level>7</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Bakugo_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>neighborhood prodigy</title>
+      <titleShort>prodigy</titleShort>
+      <description>Everyone told [PAWN_nameDef] how special [PAWN_pronoun] was. [PAWN_pronoun] believed them, and took it badly when a certain quiet kid kept trying to help.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Bakugo_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>explosive hero student</title>
+      <titleShort>hero</titleShort>
+      <description>U.A. taught [PAWN_nameDef] that winning and saving people are the same job. [PAWN_pronoun] will not admit that anyone taught [PAWN_objective] anything.</description>
+      <skillGains>
+        <Melee>5</Melee>
+        <Cooking>3</Cooking>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Bakugo</def>
+    <set>
+      <!-- Quirk -->
+      <label>explosion</label>
+      <description>The bearer sweats something close to nitroglycerin and can set it off at will.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_BlastRush</def>
+    <set>
+      <!-- Power -->
+      <label>blast rush</label>
+      <description>Fly on back-to-back explosions and crash into the landing spot.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_APShot</def>
+    <set>
+      <!-- Power -->
+      <label>AP shot</label>
+      <description>Focus a blast through one palm into a thin, armor-piercing line.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_StunGrenade</def>
+    <set>
+      <!-- Power -->
+      <label>stun grenade</label>
+      <description>A blinding flash that stuns every enemy near the target.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_HowitzerImpact</def>
+    <set>
+      <!-- Power -->
+      <label>howitzer impact</label>
+      <description>Spin up a tornado of explosions and drive it into the enemy.</description>
+    </set>
+  </Operation>
+</Patch>

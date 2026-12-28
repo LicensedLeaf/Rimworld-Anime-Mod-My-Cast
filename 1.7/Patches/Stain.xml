@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Stain that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Stain</def>
+    <set>
+      <!-- Names -->
+      <firstName>Chizome</firstName>
+      <nickName>Stain</nickName>
+      <lastName>Akaguro</lastName>
+      <label>Chizome Akaguro, Stain</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>31</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(26, 24, 26)</hairColor>
+      <skinColor>(212, 190, 176)</skinColor>
+      <eyeColors><li>(190, 35, 35)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Nimble>0</Nimble>
+        <Bloodlust>0</Bloodlust>
+        <SpeedOffset>2</SpeedOffset>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>19</level><passion>Major</passion></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Stain_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>believer in heroes</title>
+      <titleShort>believer</titleShort>
+      <description>[PAWN_nameDef] worshipped All Might, and enrolled in hero school to be like [PAWN_possessive] idol.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Stain_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>Hero Killer</title>
+      <titleShort>Hero Killer</titleShort>
+      <description>Disgusted by heroes who worked for money, [PAWN_nameDef] dropped out and began cutting them down one at a time.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Stain</def>
+    <set>
+      <!-- Quirk -->
+      <label>bloodcurdle</label>
+      <description>Tasting someone's blood freezes their body.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Bloodcurdle</def>
+    <set>
+      <!-- Power -->
+      <label>bloodcurdle</label>
+      <description>One lick of blood, and the target cannot move for 8 seconds.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_KillerLeap</def>
+    <set>
+      <!-- Power -->
+      <label>killing leap</label>
+      <description>Drop on the target from above.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_BladeFlurry</def>
+    <set>
+      <!-- Power -->
+      <label>thrown blades</label>
+      <description>A fan of knives.</description>
+    </set>
+  </Operation>
+</Patch>

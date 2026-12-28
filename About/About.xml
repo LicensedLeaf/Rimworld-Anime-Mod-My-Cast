@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Anime Boss Summon: My Cast</name>
+  <author>LicensedLeaf</author>
+  <packageId>LicensedLeaf.AnimeBossSummon.MyCast</packageId>
+  <modVersion>1.0.0</modVersion>
+  <url>https://github.com/LicensedLeaf/Rimworld-Anime-Mod-My-Cast</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Hand-drawn costumes, hair and furniture for the My Hero Academia pack, moving wings for Hawks, and Nomu that are real monsters. Unofficial fan mod.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
+      <displayName>Vanilla Expanded Framework</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2023507013</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>LicensedLeaf.AnimeBossSummon.Core</packageId>
+      <displayName>Anime Boss Summon: Core</displayName>
+      <downloadUrl>https://github.com/LicensedLeaf/Rimworld-Anime-Mod-Core</downloadUrl>
+    </li>
+    <li>
+      <packageId>LicensedLeaf.AnimeBossSummon.MHA</packageId>
+      <displayName>Anime Boss Summon: My Hero Academia</displayName>
+      <downloadUrl>https://github.com/LicensedLeaf/Rimworld-Anime-Mod</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Royalty</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>Ludeon.RimWorld.Anomaly</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+    <li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+    <li>nals.compatiblebody2</li>
+    <li>nals.realisticbody</li>
+    <li>barbariank.hoomancute</li>
+    <li>LicensedLeaf.AnimeBossSummon.Core</li>
+    <li>LicensedLeaf.AnimeBossSummon.MHA</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>Personal.MyCast</li>
+  </incompatibleWith>
+</ModMetaData>

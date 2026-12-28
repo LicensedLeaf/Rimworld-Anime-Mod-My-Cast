@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Overhaul that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Overhaul</def>
+    <set>
+      <!-- Names -->
+      <firstName>Kai</firstName>
+      <nickName>Overhaul</nickName>
+      <lastName>Chisaki</lastName>
+      <label>Kai Chisaki, Overhaul</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>27</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(98, 66, 44)</hairColor>
+      <skinColor>(236, 204, 180)</skinColor>
+      <eyeColors><li>(215, 175, 60)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Psychopath>0</Psychopath>
+        <TooSmart>0</TooSmart>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>16</level><passion>Major</passion></li>
+        <li><skill>Medicine</skill><level>14</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>14</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Overhaul_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>ward of the boss</title>
+      <titleShort>ward</titleShort>
+      <description>The old boss took [PAWN_nameDef] in from the street. [PAWN_pronoun] decided to repay that debt, whatever anyone else thought.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Overhaul_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>young head of the Shie Hassaikai</title>
+      <titleShort>yakuza head</titleShort>
+      <description>[PAWN_nameDef] calls Quirks a disease and is building the cure, out of someone who never agreed to help.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Overhaul</def>
+    <set>
+      <!-- Quirk -->
+      <label>overhaul</label>
+      <description>Takes anything apart with a touch and puts it back together in any shape.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_EarthSpikes</def>
+    <set>
+      <!-- Power -->
+      <label>earth spikes</label>
+      <description>The ground is taken apart and rebuilt as spikes.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_TakeApart</def>
+    <set>
+      <!-- Power -->
+      <label>take apart</label>
+      <description>One touch of the ground, and every wall, door, turret, trap and sandbag in sight comes apart. Away from a colony, everything built does.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Faultline</def>
+    <set>
+      <!-- Power -->
+      <label>fault line</label>
+      <description>A line of ground is torn open and closed again. Whoever stands in it goes down with their armor in pieces. Standing in it a second time, before recovering, is death.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Reconstruct</def>
+    <set>
+      <!-- Power -->
+      <label>reconstruct</label>
+      <description>Take the wounds apart and put the body back without them.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_SpikeForest</def>
+    <set>
+      <!-- Power -->
+      <label>spike forest</label>
+      <description>Spikes burst from the ground all around the target.</description>
+    </set>
+  </Operation>
+</Patch>

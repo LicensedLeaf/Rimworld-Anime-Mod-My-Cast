@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about AllForOne that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_AllForOne</def>
+    <set>
+      <!-- Names -->
+      <firstName>All</firstName>
+      <nickName>All For One</nickName>
+      <lastName>For One</lastName>
+      <label>All For One</label>
+
+      <!-- Texts in the summon hall -->
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>60</age>
+      <bodyType>Hulk</bodyType>
+      <skinColor>(196, 178, 172)</skinColor>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Psychopath>0</Psychopath>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>20</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>18</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>18</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_AllForOne_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>the first villain</title>
+      <titleShort>first villain</titleShort>
+      <description>Before there were heroes, there was [PAWN_nameDef], taking what other people were born with.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_AllForOne_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>demon lord</title>
+      <titleShort>demon lord</titleShort>
+      <description>[PAWN_nameDef] has ruled from the dark for longer than anyone can prove. Everything the League did was a lesson [PAWN_pronoun] planned.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_AllForOne</def>
+    <set>
+      <!-- Quirk -->
+      <label>all for one</label>
+      <description>Steals Quirks, keeps them, and hands them out for a price.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_AirCannon</def>
+    <set>
+      <!-- Power -->
+      <label>air cannon</label>
+      <description>Compressed air, amplified by a dozen stolen Quirks.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_StealQuirk</def>
+    <set>
+      <!-- Power -->
+      <label>steal quirk</label>
+      <description>Rips the target's Quirk away for 40 seconds.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_RivetStab</def>
+    <set>
+      <!-- Power -->
+      <label>rivet stab</label>
+      <description>Black tendrils pierce everyone around the target.</description>
+    </set>
+  </Operation>
+</Patch>

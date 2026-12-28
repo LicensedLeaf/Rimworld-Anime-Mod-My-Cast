@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Creati that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Yaoyorozu</def>
+    <set>
+      <!-- Names -->
+      <firstName>Momo</firstName>
+      <nickName>Creati</nickName>
+      <lastName>Yaoyorozu</lastName>
+      <civilianName>Yaoyorozu</civilianName>
+      <label>Momo Yaoyorozu, Creati</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Makes what the colony needs, when it needs it.</tagline>
+      <description>Top of the class and well aware of how much she still has to learn. She can create any object she understands, so she studies everything.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Female</bodyType>
+      <hairColor>(28, 26, 34)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(60, 60, 72)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <TooSmart>0</TooSmart>
+        <Industriousness>1</Industriousness>
+      </traits>
+      <skills>
+        <li><skill>Intellectual</skill><level>16</level><passion>Major</passion></li>
+        <li><skill>Crafting</skill><level>14</level><passion>Major</passion></li>
+        <li><skill>Medicine</skill><level>9</level><passion>Minor</passion></li>
+        <li><skill>Social</skill><level>8</level></li>
+        <li><skill>Construction</skill><level>9</level></li>
+        <li><skill>Shooting</skill><level>8</level></li>
+        <li><skill>Melee</skill><level>5</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>3</stars>
+      <recoveryDays>8</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Yaoyorozu_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>sheltered scholar</title>
+      <titleShort>scholar</titleShort>
+      <description>[PAWN_nameDef] read encyclopedias the way other children read comics, because knowing how a thing is built means being able to make it.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Yaoyorozu_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>everything hero student</title>
+      <titleShort>hero</titleShort>
+      <description>Doubt nearly beat [PAWN_nameDef] before any villain did. [PAWN_pronoun] plans three steps ahead now, and brings tea.</description>
+      <skillGains>
+        <Intellectual>6</Intellectual>
+        <Crafting>5</Crafting>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Yaoyorozu</def>
+    <set>
+      <!-- Quirk -->
+      <label>creation</label>
+      <description>Turns stored energy into any lifeless object whose structure the bearer knows. Eating well matters.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CreateMedicine</def>
+    <set>
+      <!-- Power -->
+      <label>create medicine</label>
+      <description>Create 3 units of medicine.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CreateCannon</def>
+    <set>
+      <!-- Power -->
+      <label>create cannon</label>
+      <description>Pull out a cannon, fire once, and discard it.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CreateComponents</def>
+    <set>
+      <!-- Power -->
+      <label>create components</label>
+      <description>Create 3 components.</description>
+    </set>
+  </Operation>
+</Patch>

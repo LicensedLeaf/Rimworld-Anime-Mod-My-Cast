@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Your Nomu drawings, and what a Nomu is. How big they are drawn is in Patches/Nomu.xml. -->
+<Defs>
+
+  <!-- The Nomu are monsters, not people: a race of their own, without a name, a past, skills, clothes or needs. -->
+
+  <ThinkTreeDef>
+    <defName>MyCast_NomuConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Despawned</treeDef></li>
+        <li Class="ThinkNode_ConditionalCanDoLordJobNow">
+          <subNodes>
+            <li Class="ThinkNode_Subtree"><treeDef>LordDutyConstant</treeDef></li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThinkTreeDef>
+    <defName>MyCast_Nomu</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree"><treeDef>Downed</treeDef></li>
+        <li Class="ThinkNode_Subtree"><treeDef>BurningResponse</treeDef></li>
+        <li Class="ThinkNode_Subtree"><treeDef>MentalStateCritical</treeDef></li>
+        <li Class="JobGiver_ReactToCloseMeleeThreat" />
+        <li Class="ThinkNode_QueuedJob" />
+        <li Class="ThinkNode_Subtree"><treeDef>MentalStateNonCritical</treeDef></li>
+        <!-- What the raid is doing -->
+        <li Class="ThinkNode_Subtree"><treeDef>LordDuty</treeDef></li>
+        <!-- Without orders it goes for whoever is near -->
+        <li Class="JobGiver_AIFightEnemies">
+          <targetAcquireRadius>30</targetAcquireRadius>
+          <targetKeepRadius>35</targetKeepRadius>
+        </li>
+        <li Class="ThinkNode_Tagger">
+          <tagToGive>Idle</tagToGive>
+          <subNodes>
+            <li Class="JobGiver_WanderAnywhere">
+              <maxDanger>Deadly</maxDanger>
+              <ticksBetweenWandersRange>120~240</ticksBetweenWandersRange>
+            </li>
+          </subNodes>
+        </li>
+        <li Class="JobGiver_IdleError" />
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+  <ThingDef ParentName="BasePawn" Name="MyCast_NomuBase" Abstract="True">
+    <statBases>
+      <MarketValue>400</MarketValue>
+      <MoveSpeed>4.6</MoveSpeed>
+      <ComfyTemperatureMin>-60</ComfyTemperatureMin>
+      <ComfyTemperatureMax>80</ComfyTemperatureMax>
+      <MeatAmount>0</MeatAmount>
+      <LeatherAmount>0</LeatherAmount>
+      <!-- As good in melee as a person with level 12. Monsters have no skills. -->
+      <MeleeHitChance>8</MeleeHitChance>
+      <MeleeDodgeChance>12</MeleeDodgeChance>
+    </statBases>
+    <tradeability>None</tradeability>
+    <inspectorTabs Inherit="False">
+      <li>ITab_Pawn_Health</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
+    <race>
+      <thinkTreeMain>MyCast_Nomu</thinkTreeMain>
+      <thinkTreeConstant>MyCast_NomuConstant</thinkTreeConstant>
+      <intelligence>ToolUser</intelligence>
+      <hasGenders>false</hasGenders>
+      <foodType>None</foodType>
+      <needsRest>false</needsRest>
+      <trainability>None</trainability>
+      <disableIgniteVerb>true</disableIgniteVerb>
+      <isImmuneToInfections>true</isImmuneToInfections>
+      <body>Human</body>
+      <baseBodySize>1</baseBodySize>
+      <baseHealthScale>1</baseHealthScale>
+      <lifeExpectancy>80</lifeExpectancy>
+      <bloodDef>Filth_Blood</bloodDef>
+      <bloodSmearDef>Filth_BloodSmear</bloodSmearDef>
+      <soundMeleeDodge>Pawn_MeleeDodge</soundMeleeDodge>
+      <soundMeleeHitPawn>Pawn_Melee_BigBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_BigBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_BigBash_Miss</soundMeleeMiss>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <soundWounded>Pawn_Bear_Injured</soundWounded>
+          <soundDeath>Pawn_Bear_Death</soundDeath>
+          <soundCall>Pawn_Bear_Call</soundCall>
+          <soundAngry>Pawn_Bear_Angry</soundAngry>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <!-- Lets it use its Quirk. People get this from the Vanilla Expanded Framework by themselves. -->
+      <li Class="VEF.Apparels.CompProperties_ShieldBubble">
+        <compClass>VEF.Abilities.CompAbilities</compClass>
+        <blockRangedAttack>true</blockRangedAttack>
+        <blockMeleeAttack>false</blockMeleeAttack>
+        <showWhenDrafted>true</showWhenDrafted>
+        <showOnHostiles>true</showOnHostiles>
+        <showOnNeutralInCombat>true</showOnNeutralInCombat>
+        <shieldTexPath>Other/ShieldBubble</shieldTexPath>
+        <minShieldSize>1</minShieldSize>
+        <maxShieldSize>1.5</maxShieldSize>
+        <shieldColor>(1, 1, 1, 1)</shieldColor>
+        <EnergyLossPerDamage>1</EnergyLossPerDamage>
+      </li>
+    </comps>
+    <tools>
+      <li>
+        <label>left claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities><li>Scratch</li></capacities>
+        <power>8.2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right claw</label>
+        <labelNoLocation>claw</labelNoLocation>
+        <capacities><li>Scratch</li></capacities>
+        <power>8.2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>beak</label>
+        <capacities><li>Bite</li></capacities>
+        <power>8.2</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>Teeth</linkedBodyPartsGroup>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+      <li>
+        <label>head</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>5</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+        <chanceFactor>0.2</chanceFactor>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="MyCast_NomuBase">
+    <defName>MyCast_Race_Nomu</defName>
+    <label>nomu</label>
+    <description>A living weapon assembled in a hidden laboratory. Several Quirks were forced into one body, and nothing of whoever it used to be is left. It obeys orders and feels no pain.</description>
+  </ThingDef>
+
+  <ThingDef ParentName="MyCast_NomuBase">
+    <defName>MyCast_Race_NomuLesser</defName>
+    <label>lesser nomu</label>
+    <description>A Nomu rebuilt in a hurry. It holds one stolen Quirk, badly, and does nothing but attack.</description>
+  </ThingDef>
+
+  <!-- Only for Nomu in old saves. Those still are people, who wear their body as one piece of clothing. -->
+  <ThingDef ParentName="MHA_HeroCostumeBase">
+    <defName>MyCast_Body_Nomu</defName>
+    <label>nomu body</label>
+    <description>What a Nomu is made of. It cannot be taken off.</description>
+    <generateCommonality>0.000001</generateCommonality>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/Pants/Pants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(60, 60, 66)</color>
+    </graphicData>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <renderSkipFlags><li>Head</li></renderSkipFlags>
+      <renderNodeProperties>
+        <li>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <workerClass>AnimeBossSummon.PawnRenderNodeWorker_CostumeBody</workerClass>
+          <parentTagDef>Body</parentTagDef>
+          <texPath>MyCast/Nomu/Nomu</texPath>
+          <shaderTypeDef>Transparent</shaderTypeDef>
+          <baseLayer>75</baseLayer>
+          <!-- Width and height in tiles. Bigger numbers make it bigger. -->
+          <overrideMeshSize>(2.5, 2.5)</overrideMeshSize>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+  </ThingDef>
+
+  <ThingDef ParentName="MHA_HeroCostumeBase">
+    <defName>MyCast_Body_NomuLesser</defName>
+    <label>lesser nomu body</label>
+    <description>What a Nomu is made of. It cannot be taken off.</description>
+    <generateCommonality>0.000001</generateCommonality>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/Pants/Pants</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(60, 60, 66)</color>
+    </graphicData>
+    <apparel>
+      <bodyPartGroups><li>Legs</li></bodyPartGroups>
+      <layers><li>OnSkin</li></layers>
+      <renderSkipFlags><li>Head</li></renderSkipFlags>
+      <renderNodeProperties>
+        <li>
+          <nodeClass>PawnRenderNode</nodeClass>
+          <workerClass>AnimeBossSummon.PawnRenderNodeWorker_CostumeBody</workerClass>
+          <parentTagDef>Body</parentTagDef>
+          <texPath>MyCast/Nomu/NomuLesser</texPath>
+          <shaderTypeDef>Transparent</shaderTypeDef>
+          <baseLayer>75</baseLayer>
+          <!-- Width and height in tiles. Bigger numbers make it bigger. -->
+          <overrideMeshSize>(1.8, 1.8)</overrideMeshSize>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+  </ThingDef>
+
+</Defs>

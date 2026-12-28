@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Turns the Nomu into monsters that look like your drawings. Without this file they are people, like before. -->
+<Patch>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_Nomu"]/race</xpath>
+    <value><race>MyCast_Race_Nomu</race></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_Nomu"]/*[self::fixedGender or self::forcedHair or self::backstoryFiltersOverride or self::apparelRequired or self::apparelMoney or self::apparelIgnoreSeasons or self::weaponMoney or self::initialWillRange or self::initialResistanceRange]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_Nomu"]/modExtensions/li/*[self::fixedName or self::skinColor]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_Nomu"]</xpath>
+    <value>
+      <forceDeathOnDowned>true</forceDeathOnDowned>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>MyCast/Nomu/Nomu</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <shaderType>Transparent</shaderType>
+            <!-- Width and height in tiles. Bigger numbers make it bigger. -->
+            <drawSize>(2.5, 2.5)</drawSize>
+            <shadowData>
+              <volume>(0.8, 0.5, 0.4)</volume>
+              <offset>(0, 0, -0.35)</offset>
+            </shadowData>
+          </bodyGraphicData>
+          <dessicatedBodyGraphicData>
+            <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>2.5</drawSize>
+          </dessicatedBodyGraphicData>
+        </li>
+      </lifeStages>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_NomuLesser"]/race</xpath>
+    <value><race>MyCast_Race_NomuLesser</race></value>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_NomuLesser"]/*[self::fixedGender or self::forcedHair or self::backstoryFiltersOverride or self::apparelRequired or self::apparelMoney or self::apparelIgnoreSeasons or self::weaponMoney or self::initialWillRange or self::initialResistanceRange]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_NomuLesser"]/modExtensions/li/*[self::fixedName or self::skinColor]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="MHA_LoV_NomuLesser"]</xpath>
+    <value>
+      <forceDeathOnDowned>true</forceDeathOnDowned>
+      <lifeStages>
+        <li>
+          <bodyGraphicData>
+            <texPath>MyCast/Nomu/NomuLesser</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <shaderType>Transparent</shaderType>
+            <!-- Width and height in tiles. Bigger numbers make it bigger. -->
+            <drawSize>(1.8, 1.8)</drawSize>
+            <shadowData>
+              <volume>(0.5, 0.5, 0.4)</volume>
+              <offset>(0, 0, -0.35)</offset>
+            </shadowData>
+          </bodyGraphicData>
+          <dessicatedBodyGraphicData>
+            <texPath>Things/Pawn/Animal/Bear/Dessicated_Bear</texPath>
+            <graphicClass>Graphic_Multi</graphicClass>
+            <drawSize>1.8</drawSize>
+          </dessicatedBodyGraphicData>
+        </li>
+      </lifeStages>
+    </value>
+  </Operation>
+
+</Patch>

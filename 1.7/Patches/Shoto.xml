@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Shoto that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Todoroki</def>
+    <set>
+      <!-- Names -->
+      <firstName>Shoto</firstName>
+      <nickName>Shoto</nickName>
+      <lastName>Todoroki</lastName>
+      <civilianName>Todoroki</civilianName>
+      <label>Shoto Todoroki, Shoto</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Ice to hold them, fire to finish them.</tagline>
+      <description>Ice from his right side, fire from his left. He was raised to surpass All Might and is slowly working out who he wants to be instead.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(255, 255, 255)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(125, 125, 135)</li><li>(70, 190, 195)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Nerves>1</Nerves>
+        <Nimble>0</Nimble>
+        <NaturalMood>-1</NaturalMood>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>11</level><passion>Minor</passion></li>
+        <li><skill>Shooting</skill><level>8</level></li>
+        <li><skill>Medicine</skill><level>6</level><passion>Minor</passion></li>
+        <li><skill>Plants</skill><level>4</level></li>
+        <li><skill>Social</skill><level>4</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Todoroki_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>heir to a grudge</title>
+      <titleShort>heir</titleShort>
+      <description>[PAWN_nameDef] was trained as a tool for a parent's ambition, and swore never to use the fire half of [PAWN_possessive] Quirk.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Todoroki_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>half-cold half-hot student</title>
+      <titleShort>hero</titleShort>
+      <description>A friend shouted at [PAWN_nameDef] that the power was [PAWN_possessive] own. [PAWN_pronoun] has been using both sides ever since. [PAWN_pronoun] really likes cold soba.</description>
+      <skillGains>
+        <Melee>4</Melee>
+        <Intellectual>3</Intellectual>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Todoroki</def>
+    <set>
+      <!-- Quirk -->
+      <label>half-cold half-hot</label>
+      <description>Ice from the right, fire from the left. Using both keeps the body from freezing or overheating.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_IceWave</def>
+    <set>
+      <!-- Power -->
+      <label>ice wave</label>
+      <description>Ice races across the ground, freezing everyone in its path in place and slowing them afterwards.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Flashfire</def>
+    <set>
+      <!-- Power -->
+      <label>flashfire fist</label>
+      <description>A blast of flame from the left side.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_HeavenPiercing</def>
+    <set>
+      <!-- Power -->
+      <label>heaven-piercing ice wall</label>
+      <description>A glacier erupts under a whole group of enemies.</description>
+    </set>
+  </Operation>
+</Patch>

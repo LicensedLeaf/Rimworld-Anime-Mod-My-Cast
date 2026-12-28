@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Hawks that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Hawks</def>
+    <set>
+      <!-- Names -->
+      <firstName>Keigo</firstName>
+      <nickName>Hawks</nickName>
+      <lastName>Takami</lastName>
+      <civilianName>Takami</civilianName>
+      <label>Keigo Takami, Hawks</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Everywhere at once. Pulls friends out and cuts enemies down.</tagline>
+      <description>The man who is too fast. He acts lazy, sees everything, and wants a world where heroes have too much free time.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>23</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(206, 170, 100)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(205, 160, 60)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Nimble>0</Nimble>
+        <SpeedOffset>2</SpeedOffset>
+        <NaturalMood>1</NaturalMood>
+      </traits>
+      <skills>
+        <li><skill>Shooting</skill><level>14</level><passion>Major</passion></li>
+        <li><skill>Melee</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>11</level><passion>Minor</passion></li>
+        <li><skill>Intellectual</skill><level>9</level></li>
+        <li><skill>Cooking</skill><level>4</level></li>
+        <li><skill>Animals</skill><level>6</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Hawks_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>child of the commission</title>
+      <titleShort>recruit</titleShort>
+      <description>A rescue at the right moment put [PAWN_nameDef] into secret hero training, with a plush toy as [PAWN_possessive] only luggage.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Hawks_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>winged hero</title>
+      <titleShort>winged hero</titleShort>
+      <description>[PAWN_nameDef] takes the jobs that nobody else can know about, and jokes about chicken afterwards.</description>
+      <skillGains>
+        <Shooting>5</Shooting>
+        <Social>4</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Hawks</def>
+    <set>
+      <!-- Quirk -->
+      <label>fierce wings</label>
+      <description>Red wings whose feathers each fly, listen and cut on their own.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_FeatherStorm</def>
+    <set>
+      <!-- Power -->
+      <label>feather storm</label>
+      <description>A volley of razor feathers across a cone.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Glide</def>
+    <set>
+      <!-- Power -->
+      <label>glide</label>
+      <description>Fly to any open spot within 26 tiles, over walls too if there is no roof at either end.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_FeatherRescue</def>
+    <set>
+      <!-- Power -->
+      <label>feather rescue</label>
+      <description>Carry one person, friend or foe, straight to Hawks. Works on the downed.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_FeatherDive</def>
+    <set>
+      <!-- Power -->
+      <label>feather blade dive</label>
+      <description>Drop out of the sky with a long feather in each hand and cut down everyone at the landing.</description>
+    </set>
+  </Operation>
+</Patch>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about EraserHead that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Aizawa</def>
+    <set>
+      <!-- Names -->
+      <firstName>Shota</firstName>
+      <nickName>Eraser Head</nickName>
+      <lastName>Aizawa</lastName>
+      <civilianName>Aizawa</civilianName>
+      <label>Shota Aizawa, Eraser Head</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Featured hero. Shuts bosses down and drags them out of position.</tagline>
+      <description>A pro hero who works in the shadows and teaches in a sleeping bag. One look from him turns the strongest villain into just another person in a fight.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>31</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(24, 24, 28)</hairColor>
+      <skinColor>(236, 204, 180)</skinColor>
+      <eyeColors><li>(150, 34, 34)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <NightOwl>0</NightOwl>
+        <Nimble>0</Nimble>
+        <Ascetic>0</Ascetic>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>15</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>11</level><passion>Minor</passion></li>
+        <li><skill>Animals</skill><level>8</level><passion>Major</passion></li>
+        <li><skill>Medicine</skill><level>8</level></li>
+        <li><skill>Shooting</skill><level>6</level></li>
+        <li><skill>Social</skill><level>5</level></li>
+        <li><skill>Crafting</skill><level>6</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Aizawa_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>rooftop student</title>
+      <titleShort>student</titleShort>
+      <description>[PAWN_nameDef] spent [PAWN_possessive] school years eating lunch on the roof with loud friends [PAWN_pronoun] pretended to find annoying, quietly feeding any stray cat that asked.</description>
+      <skillGains>
+        <Animals>3</Animals>
+        <Intellectual>2</Intellectual>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Aizawa_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>Eraser Head, homeroom teacher</title>
+      <titleShort>Eraser Head</titleShort>
+      <description>An underground hero who avoids cameras, and a teacher who expels students to keep them alive. [PAWN_nameDef] looks permanently exhausted, and would throw [PAWN_objective]self in front of a villain for any one of [PAWN_possessive] class.</description>
+      <skillGains>
+        <Melee>6</Melee>
+        <Intellectual>3</Intellectual>
+        <Medicine>2</Medicine>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Erasure</def>
+    <set>
+      <!-- Quirk -->
+      <label>erasure</label>
+      <description>A Quirk that switches off other people's powers for as long as its bearer keeps looking. The bearer's own eyes pay the price.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Erasure</def>
+    <set>
+      <!-- Power -->
+      <label>erasure</label>
+      <description>Stare down one target. For 20 seconds its Quirk stops working completely, passives included, and it fights worse. The best answer to a boss.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CaptureWeapon</def>
+    <set>
+      <!-- Power -->
+      <label>capture weapon</label>
+      <description>Wrap a target in carbon-alloy cloth and reel it in, stunning it for 5 seconds.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_ClothSwing</def>
+    <set>
+      <!-- Power -->
+      <label>cloth swing</label>
+      <description>Swing on the capture weapon to a spot up to 15 tiles away.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_MassErasure</def>
+    <set>
+      <!-- Power -->
+      <label>unblinking stare</label>
+      <description>Erase the Quirks of every enemy near the target point for 15 seconds.</description>
+    </set>
+  </Operation>
+</Patch>

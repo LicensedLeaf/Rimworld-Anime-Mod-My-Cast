@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Ingenium that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Iida</def>
+    <set>
+      <!-- Names -->
+      <firstName>Tenya</firstName>
+      <nickName>Ingenium</nickName>
+      <lastName>Iida</lastName>
+      <civilianName>Iida</civilianName>
+      <label>Tenya Iida, Ingenium</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>The fastest hero on the map. Please do not run indoors.</tagline>
+      <description>The class representative, from a long line of heroes. He has engines in his calves, a rule for everything and a very big heart.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(38, 48, 88)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(50, 70, 140)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Industriousness>2</Industriousness>
+        <Nerves>1</Nerves>
+        <SpeedOffset>2</SpeedOffset>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Intellectual</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>7</level></li>
+        <li><skill>Construction</skill><level>6</level></li>
+        <li><skill>Medicine</skill><level>5</level></li>
+        <li><skill>Crafting</skill><level>6</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>3</stars>
+      <recoveryDays>8</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Iida_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>heir of a hero family</title>
+      <titleShort>model student</titleShort>
+      <description>[PAWN_nameDef] idolized an older brother and memorized the school rules for fun.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Iida_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>turbo hero student</title>
+      <titleShort>hero</titleShort>
+      <description>After nearly losing [PAWN_possessive] way to revenge, [PAWN_nameDef] took up the family name again and promised to deserve it.</description>
+      <skillGains>
+        <Intellectual>4</Intellectual>
+        <Social>2</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Iida</def>
+    <set>
+      <!-- Quirk -->
+      <label>engine</label>
+      <description>Engines in the calves, fueled by orange juice.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_ReciproDash</def>
+    <set>
+      <!-- Power -->
+      <label>recipro extend</label>
+      <description>Cross the field in an instant and kick everyone at the landing.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_ReciproBurst</def>
+    <set>
+      <!-- Power -->
+      <label>recipro burst</label>
+      <description>Overdrive the engines for 30 seconds of extreme speed.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_EngineSmash</def>
+    <set>
+      <!-- Power -->
+      <label>recipro turbo kick</label>
+      <description>One spinning kick at full throttle. Everyone in front is thrown across the field.</description>
+    </set>
+  </Operation>
+</Patch>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Uravity that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_Uraraka</def>
+    <set>
+      <!-- Names -->
+      <firstName>Ochaco</firstName>
+      <nickName>Uravity</nickName>
+      <lastName>Uraraka</lastName>
+      <civilianName>Uraraka</civilianName>
+      <label>Ochaco Uraraka, Uravity</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>Takes gravity away from people who rely on it.</tagline>
+      <description>Cheerful, frugal and much tougher than she looks. She became a hero to give her parents an easier life, and stayed one because she likes seeing people safe.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>18</age>
+      <bodyType>Female</bodyType>
+      <hairColor>(128, 84, 54)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(120, 72, 40)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <NaturalMood>2</NaturalMood>
+        <Industriousness>1</Industriousness>
+      </traits>
+      <skills>
+        <li><skill>Construction</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Melee</skill><level>10</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>9</level><passion>Minor</passion></li>
+        <li><skill>Cooking</skill><level>7</level></li>
+        <li><skill>Mining</skill><level>6</level></li>
+        <li><skill>Medicine</skill><level>4</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>3</stars>
+      <recoveryDays>8</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Uraraka_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>builder's kid</title>
+      <titleShort>builder's kid</titleShort>
+      <description>[PAWN_nameDef] grew up around building sites and thin budgets, and used to float the heavy things when nobody was looking.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Uraraka_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>zero gravity hero student</title>
+      <titleShort>hero</titleShort>
+      <description>[PAWN_nameDef] trained in close combat because the Quirk needs a touch. [PAWN_possessive] throws are worse than [PAWN_possessive] Quirk.</description>
+      <skillGains>
+        <Construction>5</Construction>
+        <Social>3</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Uraraka</def>
+    <set>
+      <!-- Quirk -->
+      <label>zero gravity</label>
+      <description>Anything touched with all five fingertips loses its weight. Overuse causes awful nausea.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Float</def>
+    <set>
+      <!-- Power -->
+      <label>zero gravity</label>
+      <description>Leave one target drifting helplessly for 8 seconds, then clumsy for a while longer.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_SelfFloat</def>
+    <set>
+      <!-- Power -->
+      <label>self float</label>
+      <description>Drop her own weight and drift to a new spot, over walls too if there is no roof at either end.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_MeteorShower</def>
+    <set>
+      <!-- Power -->
+      <label>meteor shower</label>
+      <description>Release a sky full of floating rubble on everyone below.</description>
+    </set>
+  </Operation>
+</Patch>

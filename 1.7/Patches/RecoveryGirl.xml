@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about RecoveryGirl that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_RecoveryGirl</def>
+    <set>
+      <!-- Names -->
+      <firstName>Chiyo</firstName>
+      <nickName>Recovery Girl</nickName>
+      <lastName>Shuzenji</lastName>
+      <civilianName>Chiyo</civilianName>
+      <label>Chiyo Shuzenji, Recovery Girl</label>
+
+      <!-- Texts in the summon hall -->
+      <tagline>The reason anyone at U.A. survives to graduate.</tagline>
+      <description>The school nurse who has patched up two generations of reckless heroes. She will heal you, scold you, and give you candy, in that order.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>76</age>
+      <bodyType>Thin</bodyType>
+      <hairColor>(150, 146, 152)</hairColor>
+      <skinColor>(240, 205, 178)</skinColor>
+      <eyeColors><li>(110, 110, 116)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Medicine</skill><level>18</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>10</level></li>
+        <li><skill>Intellectual</skill><level>11</level><passion>Minor</passion></li>
+        <li><skill>Cooking</skill><level>9</level><passion>Minor</passion></li>
+        <li><skill>Plants</skill><level>8</level></li>
+      </skills>
+
+      <!-- Rarity, and days to recover -->
+      <stars>4</stars>
+      <recoveryDays>10</recoveryDays>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_RecoveryGirl_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>village healer's helper</title>
+      <titleShort>helper</titleShort>
+      <description>[PAWN_nameDef] followed the village doctor on every round and carried the bag from the age of six.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_RecoveryGirl_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>youthful heroine</title>
+      <titleShort>school nurse</titleShort>
+      <description>Decades of hero hospitals and school infirmaries have left [PAWN_nameDef] with steady hands and no patience for people who break their own bones.</description>
+      <skillGains>
+        <Medicine>8</Medicine>
+        <Social>3</Social>
+      </skillGains>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_RecoveryGirl</def>
+    <set>
+      <!-- Quirk -->
+      <label>heal</label>
+      <description>Speeds up the patient's own healing. The patient pays for it with their energy.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_HealingKiss</def>
+    <set>
+      <!-- Power -->
+      <label>heal</label>
+      <description>Close a patient's worst wounds, bleeding first. The patient is worn out for a few hours.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Gummies</def>
+    <set>
+      <!-- Power -->
+      <label>hand out gummies</label>
+      <description>Sweets for everyone nearby. For a quarter of a day they hurt less and their wounds close by themselves.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_EmergencyCare</def>
+    <set>
+      <!-- Power -->
+      <label>emergency care</label>
+      <description>Pour everything into one patient. Heals far more, from further away.</description>
+    </set>
+  </Operation>
+</Patch>
