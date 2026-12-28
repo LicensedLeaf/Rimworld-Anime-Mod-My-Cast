@@ -33,4 +33,18 @@
     </value>
   </Operation>
 
+  <!-- The mask pictures of Dynamight and Uravity have the hair in them, so their everyday hair is hidden under them. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Gear_Bakugo"]/apparel/renderSkipFlags</xpath>
+    <value>
+      <renderSkipFlags><li>Hair</li></renderSkipFlags>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Gear_Uraraka"]/apparel/renderSkipFlags</xpath>
+    <value>
+      <renderSkipFlags><li>Hair</li></renderSkipFlags>
+    </value>
+  </Operation>
+
 </Patch>

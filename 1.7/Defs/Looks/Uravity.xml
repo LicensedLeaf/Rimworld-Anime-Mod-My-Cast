@@ -18,7 +18,7 @@
     <bottomOverTop>true</bottomOverTop>
     <!-- What stays of the built-in costume when there is a top of your own. -->
     <keepBuiltInCape>false</keepBuiltInCape>
-    <keepBuiltInMask>true</keepBuiltInMask>
+    <keepBuiltInMask>false</keepBuiltInMask>
     <!-- true: hair in the colors you drew. false: draw it white and gray, and hairColor tints it. -->
     <hairKeepsItsColors>true</hairKeepsItsColors>
     <!-- Hides the body under your top and bottom, so no body mod can stick out. Delete the line below to show it again. -->
