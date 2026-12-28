@@ -47,4 +47,9 @@
     </value>
   </Operation>
 
+  <!-- Creati's drawn bottom has a belt already, so the built-in belt with the pouches is not shown. -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ThingDef[defName="MHA_Outer_Yaoyorozu"]/apparel/renderNodeProperties</xpath>
+  </Operation>
+
 </Patch>
