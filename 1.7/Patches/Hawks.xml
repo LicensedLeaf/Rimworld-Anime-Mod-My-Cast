@@ -128,4 +128,13 @@
       <description>Drop out of the sky with a long feather in each hand and cut down everyone at the landing.</description>
     </set>
   </Operation>
+  <!-- The game's goatee is so big on these heads that it looks like a cloth over his mouth. -->
+  <Operation Class="PatchOperationConditional">
+    <success>Always</success>
+    <xpath>Defs/AnimeBossSummon.HeroDef[defName="MHA_Hero_Hawks"]/beard</xpath>
+    <match Class="PatchOperationRemove">
+      <xpath>Defs/AnimeBossSummon.HeroDef[defName="MHA_Hero_Hawks"]/beard</xpath>
+    </match>
+  </Operation>
+
 </Patch>

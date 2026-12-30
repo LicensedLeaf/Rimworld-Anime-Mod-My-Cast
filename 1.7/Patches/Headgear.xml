@@ -47,6 +47,15 @@
     </value>
   </Operation>
 
+  <!-- Twice's mask covers his whole head. An older hero pack has no Twice, and that is fine. -->
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="MHA_Gear_Twice"]/apparel/renderSkipFlags</xpath>
+    <value>
+      <renderSkipFlags><li>Hair</li></renderSkipFlags>
+    </value>
+  </Operation>
+
   <!-- Creati's drawn bottom has a belt already, so the built-in belt with the pouches is not shown. -->
   <Operation Class="PatchOperationRemove">
     <xpath>Defs/ThingDef[defName="MHA_Outer_Yaoyorozu"]/apparel/renderNodeProperties</xpath>

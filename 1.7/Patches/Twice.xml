@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Twice that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Twice</def>
+    <set>
+      <!-- Names -->
+      <firstName>Jin</firstName>
+      <nickName>Twice</nickName>
+      <lastName>Bubaigawara</lastName>
+      <label>Jin Bubaigawara, Twice</label>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>31</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(214, 186, 112)</hairColor>
+      <skinColor>(226, 192, 166)</skinColor>
+      <eyeColors><li>(120, 130, 140)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <Neurotic>1</Neurotic>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>5</level></li>
+      </skills>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Twice_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>boy on his own</title>
+      <titleShort>loner</titleShort>
+      <description>[PAWN_nameDef] lost [PAWN_possessive] family early and learned to be [PAWN_possessive] own company. With [PAWN_possessive] Quirk, that was not only a saying.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Twice_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>man of two minds</title>
+      <titleShort>villain</titleShort>
+      <description>[PAWN_nameDef] made one copy of [PAWN_objective]self too many and no longer knows which one is left. [PAWN_pronoun] disagrees with [PAWN_objective]self out loud, and would do anything for the few people who do not mind.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Twice</def>
+    <set>
+      <!-- Quirk -->
+      <label>double</label>
+      <description>Makes a second one of anything the bearer knows well enough, people included. The copies think and fight for themselves, but they break easily.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_TapeLash</def>
+    <set>
+      <!-- Power -->
+      <label>steel tape lash</label>
+      <description>Snaps a sharpened steel tape measure across everyone in front.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Double</def>
+    <set>
+      <!-- Power -->
+      <label>double</label>
+      <description>Makes a copy of another named villain nearby, or of himself if he is alone. The copy hits half as hard, breaks easily, and falls apart after about 40 seconds.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_DoubleParade</def>
+    <set>
+      <!-- Power -->
+      <label>parade of one</label>
+      <description>Five copies of himself at once, all of them arguing. They hit half as hard, break easily, and fall apart after about 40 seconds.</description>
+    </set>
+  </Operation>
+</Patch>

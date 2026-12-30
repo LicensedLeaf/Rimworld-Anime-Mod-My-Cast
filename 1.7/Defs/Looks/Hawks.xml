@@ -22,6 +22,10 @@
     <!-- true: hair in the colors you drew. false: draw it white and gray, and hairColor tints it. -->
     <hairKeepsItsColors>true</hairKeepsItsColors>
     <!-- Hides the body under your top and bottom, so no body mod can stick out. Delete the line below to show it again. -->
-    <modExtensions><li Class="MyCast.HideBody" /></modExtensions>
+    <modExtensions>
+      <li Class="MyCast.HideBody" />
+      <!-- Takes this beard off a Hawks who is in the colony already. -->
+      <li Class="MyCast.NoBeard"><beard>Goatee</beard></li>
+    </modExtensions>
   </AnimeBossSummon.OwnLookDef>
 </Defs>

@@ -20,6 +20,8 @@
     <keepBuiltInCape>false</keepBuiltInCape>
     <keepBuiltInMask>true</keepBuiltInMask>
     <!-- true: hair in the colors you drew. false: draw it white and gray, and hairColor tints it. -->
-    <hairKeepsItsColors>false</hairKeepsItsColors>
+    <hairKeepsItsColors>true</hairKeepsItsColors>
+    <!-- The body is not drawn under this costume. -->
+    <modExtensions><li Class="MyCast.HideBody" /></modExtensions>
   </AnimeBossSummon.OwnLookDef>
 </Defs>
