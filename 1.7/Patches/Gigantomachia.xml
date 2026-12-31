@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Gigantomachia that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Gigantomachia</def>
+    <set>
+      <!-- Names -->
+      <firstName>Gigantomachia</firstName>
+      <nickName>Gigantomachia</nickName>
+      <label>Gigantomachia</label>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>45</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(96, 62, 40)</hairColor>
+      <skinColor>(124, 104, 92)</skinColor>
+      <eyeColors><li>(240, 200, 90)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Tough>0</Tough>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>16</level><passion>Major</passion></li>
+        <li><skill>Mining</skill><level>18</level></li>
+      </skills>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Gigantomachia_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>big child</title>
+      <titleShort>giant</titleShort>
+      <description>[PAWN_nameDef] was too big for every house, every bed and every friend, until somebody was not afraid of [PAWN_objective].</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Gigantomachia_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>most loyal servant</title>
+      <titleShort>bodyguard</titleShort>
+      <description>[PAWN_nameDef] sleeps in the mountains with a radio around [PAWN_possessive] neck and waits to hear one voice.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Gigantomachia</def>
+    <set>
+      <!-- Quirk -->
+      <label>a walking disaster</label>
+      <description>Seven Quirks in one body that was big to begin with: strength, endurance, a nose like a dog, stone skin, claws, and no idea what being tired means.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Quake</def>
+    <set>
+      <!-- Power -->
+      <label>shatter the ground</label>
+      <description>Both fists come down, and the ground jumps.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_StoneRush</def>
+    <set>
+      <!-- Power -->
+      <label>stone rush</label>
+      <description>Tears a furrow through the ground, and everything standing on it goes with it.</description>
+    </set>
+  </Operation>
+</Patch>

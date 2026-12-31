@@ -56,6 +56,23 @@
     </value>
   </Operation>
 
+  <!-- The same for the mask of Mr. Compress, which has the hat and the hair in it. -->
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="MHA_Gear_Compress"]/apparel/renderSkipFlags</xpath>
+    <value>
+      <renderSkipFlags><li>Hair</li></renderSkipFlags>
+    </value>
+  </Operation>
+  <!-- Kurogiri's head is mist all around, so there is no hair under it. -->
+  <Operation Class="PatchOperationReplace">
+    <success>Always</success>
+    <xpath>Defs/AnimeBossSummon.CharacterDef[defName="MHA_Boss_Kurogiri"]/hair</xpath>
+    <value>
+      <hair>Bald</hair>
+    </value>
+  </Operation>
+
   <!-- Creati's drawn bottom has a belt already, so the built-in belt with the pouches is not shown. -->
   <Operation Class="PatchOperationRemove">
     <xpath>Defs/ThingDef[defName="MHA_Outer_Yaoyorozu"]/apparel/renderNodeProperties</xpath>

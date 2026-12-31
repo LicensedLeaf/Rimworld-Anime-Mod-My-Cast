@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Compress that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Compress</def>
+    <set>
+      <!-- Names -->
+      <firstName>Atsuhiro</firstName>
+      <nickName>Mr. Compress</nickName>
+      <lastName>Sako</lastName>
+      <label>Atsuhiro Sako, Mr. Compress</label>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>32</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(62, 44, 36)</hairColor>
+      <skinColor>(228, 196, 170)</skinColor>
+      <eyeColors><li>(110, 84, 60)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Nimble>0</Nimble>
+        <Greedy>0</Greedy>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>12</level><passion>Minor</passion></li>
+        <li><skill>Social</skill><level>13</level><passion>Major</passion></li>
+        <li><skill>Artistic</skill><level>11</level><passion>Major</passion></li>
+      </skills>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Compress_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>heir of a thief</title>
+      <titleShort>thief's heir</titleShort>
+      <description>[PAWN_nameDef] grew up on stories about an ancestor who stole from the rich and gave to the poor. Nobody else in the family found them funny.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Compress_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>entertainer</title>
+      <titleShort>showman</titleShort>
+      <description>A magician first, a thief second, and a villain only because nobody else would have him. [PAWN_nameDef] would never leave without a bow.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Compress</def>
+    <set>
+      <!-- Quirk -->
+      <label>compress</label>
+      <description>Whatever the bearer touches fits into a glass marble. It stays in there until it is asked to come out.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Compress</def>
+    <set>
+      <!-- Power -->
+      <label>snap</label>
+      <description>Puts a piece of the target into a marble and hands it back in the wrong place. It hurts, and it takes a moment to understand.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_MarbleThrow</def>
+    <set>
+      <!-- Power -->
+      <label>a trick with marbles</label>
+      <description>Throws a handful of marbles. Each of them has a piece of somebody's wall inside.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_MarbleStep</def>
+    <set>
+      <!-- Power -->
+      <label>exit, stage left</label>
+      <description>Jumps away over the heads of the audience.</description>
+    </set>
+  </Operation>
+</Patch>

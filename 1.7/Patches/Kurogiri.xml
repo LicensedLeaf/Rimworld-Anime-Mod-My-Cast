@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about Kurogiri that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.CharacterDef</type>
+    <def>MHA_Boss_Kurogiri</def>
+    <set>
+      <!-- Names -->
+      <firstName>Kurogiri</firstName>
+      <nickName>Kurogiri</nickName>
+      <label>Kurogiri</label>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>33</age>
+      <bodyType>Male</bodyType>
+      <hairColor>(52, 30, 84)</hairColor>
+      <skinColor>(34, 22, 52)</skinColor>
+      <eyeColors><li>(250, 214, 70)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Kind>0</Kind>
+        <Nerves>2</Nerves>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>9</level></li>
+        <li><skill>Cooking</skill><level>12</level><passion>Minor</passion></li>
+        <li><skill>Social</skill><level>9</level></li>
+      </skills>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Kurogiri_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>nobody's past</title>
+      <titleShort>nobody</titleShort>
+      <description>Ask [PAWN_nameDef] about [PAWN_possessive] childhood and there is a pause, and then a polite answer to a different question.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_Kurogiri_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>keeper of the bar</title>
+      <titleShort>barkeeper</titleShort>
+      <description>[PAWN_nameDef] polishes the glasses, opens the doors, and makes sure that one young man comes home in one piece. It was the only order [PAWN_pronoun] was ever given.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_Kurogiri</def>
+    <set>
+      <!-- Quirk -->
+      <label>warp gate</label>
+      <description>Black mist that is a door to wherever the bearer knows the way. It can also be a door for somebody else, whether they want to go or not.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_WarpMist</def>
+    <set>
+      <!-- Power -->
+      <label>warp mist</label>
+      <description>A bank of black mist rolls forward. Whoever stands in it is torn at from a dozen small gates at once and thrown back.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_WarpAway</def>
+    <set>
+      <!-- Power -->
+      <label>through the gate</label>
+      <description>A gate opens around one enemy and closes again. They are now somewhere else, on their own.</description>
+    </set>
+  </Operation>
+</Patch>

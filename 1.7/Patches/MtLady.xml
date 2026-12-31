@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything about MtLady that can be changed. It starts with the values of the mod.
+  Change what stands between the tags, and keep the tags.
+  Delete a value to use the mod's own again. Leave the lines with type and def as they are.
+  \n makes a new line. Write &amp; for an "and" sign.
+  In backstories, [PAWN_nameDef] turns into the name, [PAWN_pronoun] into he or she,
+  [PAWN_possessive] into his or her, and [PAWN_objective] into him or her.
+  Names, age, body, colors, traits and skills count for people who arrive after the change.
+-->
+<Patch>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>AnimeBossSummon.HeroDef</type>
+    <def>MHA_Hero_MtLady</def>
+    <set>
+      <!-- Names -->
+      <firstName>Yu</firstName>
+      <nickName>Mt. Lady</nickName>
+      <civilianName>Takeyama</civilianName>
+      <lastName>Takeyama</lastName>
+      <label>Yu Takeyama, Mt. Lady</label>
+      <tagline>Too big for the door, just right for the front page.</tagline>
+      <description>A young pro hero who turns into a giant and never misses a camera. She is vain, always short of money, and the one who stands in the way when something enormous comes running.</description>
+
+      <!-- Age, body and colors. Colors are red, green, blue, each from 0 to 255 -->
+      <age>24</age>
+      <bodyType>Female</bodyType>
+      <hairColor>(236, 206, 128)</hairColor>
+      <skinColor>(246, 214, 188)</skinColor>
+      <eyeColors><li>(170, 120, 190)</li></eyeColors>
+
+      <!-- Traits and skills -->
+      <traits>
+        <Tough>0</Tough>
+        <Greedy>0</Greedy>
+      </traits>
+      <skills>
+        <li><skill>Melee</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Social</skill><level>12</level><passion>Major</passion></li>
+        <li><skill>Construction</skill><level>8</level></li>
+        <li><skill>Mining</skill><level>8</level></li>
+        <li><skill>Artistic</skill><level>6</level><passion>Minor</passion></li>
+        <li><skill>Cooking</skill><level>4</level></li>
+      </skills>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_MtLady_Child</def>
+    <set>
+      <!-- Childhood -->
+      <title>girl who was always too big</title>
+      <titleShort>loud kid</titleShort>
+      <description>[PAWN_nameDef] broke three classrooms before [PAWN_pronoun] learned to go outside first. [PAWN_pronoun] apologized every time, and waved to the people taking pictures.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>BackstoryDef</type>
+    <def>MHA_MtLady_Adult</def>
+    <set>
+      <!-- Adulthood -->
+      <title>pro hero in debt</title>
+      <titleShort>pro hero</titleShort>
+      <description>[PAWN_nameDef] made the front page on [PAWN_possessive] first day at work. The bill for the street came on the second.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>GeneDef</type>
+    <def>MHA_Quirk_MtLady</def>
+    <set>
+      <!-- Quirk -->
+      <label>gigantification</label>
+      <description>Turns the bearer into a giant, or back, and nothing in between.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_Gigantify</def>
+    <set>
+      <!-- Power -->
+      <label>gigantification</label>
+      <description>Become a giant for 50 seconds. Needs open sky. A giant can take many times as much, hits more than twice as hard, and is the only one who can stop another giant who is running. Going under a roof ends it.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_GiantStomp</def>
+    <set>
+      <!-- Power -->
+      <label>giant stomp</label>
+      <description>One foot, coming down on everyone who thought they were safe back there. Only as a giant.</description>
+    </set>
+  </Operation>
+
+  <Operation Class="AnimeBossSummon.PatchOperationEdit">
+    <type>VEF.Abilities.AbilityDef</type>
+    <def>MHA_CanyonCannon</def>
+    <set>
+      <!-- Power -->
+      <label>canyon cannon</label>
+      <description>The flying kick that made her famous. She comes down with everything she weighs, and she weighs a lot. Only as a giant.</description>
+    </set>
+  </Operation>
+</Patch>
