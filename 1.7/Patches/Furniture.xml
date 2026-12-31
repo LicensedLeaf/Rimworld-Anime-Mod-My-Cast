@@ -2,6 +2,30 @@
 <!-- Your drawings on furniture that already exists. Delete one Operation to get the old look of that piece back. -->
 <Patch>
 
+  <!-- The single bed. Its picture is your double bed with the middle taken out. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Bed_UA"]/graphicData</xpath>
+    <value>
+      <graphicData>
+        <texPath>MyCast/Furniture/Bed</texPath>
+        <graphicClass>Graphic_Multi</graphicClass>
+        <drawSize>(3,3)</drawSize>
+        <shaderType>CutoutComplex</shaderType>
+      </graphicData>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Bed_UA"]/label</xpath>
+    <value>
+      <label>hero single bed</label>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="MHA_Bed_UA"]/description</xpath>
+    <value>
+      <description>A wooden bed with a star-spangled cover, for one hero. Curfew is not included.</description>
+    </value>
+  </Operation>
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="MHA_Table_UA"]/graphicData</xpath>
     <value>
@@ -99,6 +123,23 @@
         <drawOffset>(0,0,0.4)</drawOffset>
       </graphicData>
     </value>
+  </Operation>
+
+  <!-- The game lays a dark block as big as the whole footprint under beds and tables. It shows between the legs of these drawings. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MHA_Bed_UA" or defName="MHA_Table_UA"]</xpath>
+    <value>
+      <staticSunShadowHeight>0</staticSunShadowHeight>
+      <castEdgeShadows>false</castEdgeShadows>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SchoolDesk"]/staticSunShadowHeight</xpath>
+    <value><staticSunShadowHeight>0</staticSunShadowHeight></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="SchoolDesk"]/castEdgeShadows</xpath>
+    <value><castEdgeShadows>false</castEdgeShadows></value>
   </Operation>
 
   <!-- The school desk and the blackboard of the game itself, so that children can learn at them. -->

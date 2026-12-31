@@ -4,6 +4,8 @@
 
   <ThingDef ParentName="BasicBedBase">
     <defName>MyCast_DoubleBed</defName>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <castEdgeShadows>false</castEdgeShadows>
     <label>hero double bed</label>
     <description>A wide wooden bed with a star-spangled cover and room for two.</description>
     <graphicData>
@@ -34,6 +36,8 @@
 
   <ThingDef ParentName="TableBase">
     <defName>MyCast_Nightstand</defName>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <castEdgeShadows>false</castEdgeShadows>
     <label>hero nightstand</label>
     <description>A small bedside table with two drawers. It makes a bed more comfortable when it stands right beside the head of it.</description>
     <graphicData>
@@ -72,6 +76,8 @@
 
   <ThingDef ParentName="TableGatherSpotBase">
     <defName>MyCast_BigTable</defName>
+    <staticSunShadowHeight>0</staticSunShadowHeight>
+    <castEdgeShadows>false</castEdgeShadows>
     <label>hero crest table (2x2)</label>
     <description>A heavy wooden table with a golden crest in the middle. Everybody fits around it.</description>
     <graphicData>
